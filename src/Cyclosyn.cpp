@@ -145,7 +145,7 @@ void Cyclosyn::cycsyn_spectrum(double gmin, double gmax, gsl_spline* eldis,
             en_phot_obs[k + size] = en_phot[k] * dopfac_cj;
         }
         j_emis = emis_integral(en_phot[k] / constants::herg, gmin, gmax, eldis, acc_eldis);
-        if (absorption == True){
+        if (absorption == true){
             alpha_abs = abs_integral(en_phot[k] / constants::herg, gmin, gmax, eldis_diff, acc_eldis_diff);
         } else {
             alpha_abs = 0;
