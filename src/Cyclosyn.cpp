@@ -13,8 +13,8 @@ Cyclosyn::~Cyclosyn() { }
 
 //! This constructor initializes the arrays and interpolations. In this case,
 //! calculations are done in frequency space, not in photon energies.
-Cyclosyn::Cyclosyn(size_t size, double dlogp_el_integration) : Radiation(size),
-    dlogp_el_integration(dlogp_el_integration) {
+Cyclosyn::Cyclosyn(size_t size, double dlogp_el_integration, bool absorption) : Radiation(size),
+    dlogp_el_integration(dlogp_el_integration), absorption(absorption) {
     
     if (!(dlogp_el_integration > 0.0) || !std::isfinite(dlogp_el_integration))
         throw std::invalid_argument("dlogp_el_integration must be finite and > 0");
@@ -145,8 +145,11 @@ void Cyclosyn::cycsyn_spectrum(double gmin, double gmax, gsl_spline* eldis,
             en_phot_obs[k + size] = en_phot[k] * dopfac_cj;
         }
         j_emis = emis_integral(en_phot[k] / constants::herg, gmin, gmax, eldis, acc_eldis);
-        alpha_abs = abs_integral(en_phot[k] / constants::herg, gmin, gmax, eldis_diff, acc_eldis_diff);
-
+        if (absorption == True){
+            alpha_abs = abs_integral(en_phot[k] / constants::herg, gmin, gmax, eldis_diff, acc_eldis_diff);
+        } else {
+            alpha_abs = 0
+        }
         // sanitize: NaN/inf/negative alpha -> treat as no absorption
         if (!std::isfinite(alpha_abs) || alpha_abs < 0.) alpha_abs = 0.;
         

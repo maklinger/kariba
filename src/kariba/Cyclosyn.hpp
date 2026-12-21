@@ -10,11 +10,12 @@ class Cyclosyn : public Radiation {
     double bfield;     // Magnetic field in emitting region
     double mass_gr;    // Mass of the emitting particle
     double dlogp_el_integration;
+    bool absorption;
     std::vector<double> cyclosyn_absorption_rate;
 
   public:
     ~Cyclosyn();
-    Cyclosyn(size_t size, double dlogp_el_integration = 0.5);
+    Cyclosyn(size_t size, double dlogp_el_integration = 0.5, bool absorption);
 
     virtual double emis_integral(double nu, double gmin, double gmax, gsl_spline* eldis,
                                  gsl_interp_accel* acc_eldis);
