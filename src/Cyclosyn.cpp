@@ -148,7 +148,7 @@ void Cyclosyn::cycsyn_spectrum(double gmin, double gmax, gsl_spline* eldis,
         if (absorption == True){
             alpha_abs = abs_integral(en_phot[k] / constants::herg, gmin, gmax, eldis_diff, acc_eldis_diff);
         } else {
-            alpha_abs = 0
+            alpha_abs = 0;
         }
         // sanitize: NaN/inf/negative alpha -> treat as no absorption
         if (!std::isfinite(alpha_abs) || alpha_abs < 0.) alpha_abs = 0.;
